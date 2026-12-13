@@ -1,4 +1,5 @@
 
+
 server:
   port: 8081
 
@@ -16,6 +17,17 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+  cloud:
+    openfeign:
+      client:
+        config:
+          product-service:
+            connectTimeout: 5000
+            readTimeout: 30000
+          payment-service:
+            connectTimeout: 5000
+            readTimeout: 30000
 
 services:
   product:
